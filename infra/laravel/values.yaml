@@ -1,0 +1,42 @@
+app:
+  enabled: true
+  replicas: 1
+  resources:
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+    requests:
+      cpu: "250m"
+      memory: "256Mi"
+
+worker:
+  enabled: true
+  replicas: 1
+
+mysql:
+  enabled: true
+  image: mysql:8
+  database: laravel
+  user: laravel
+  password: secret
+  rootPassword: root
+  port: 3306
+
+redis:
+  enabled: true
+  image: redis:7
+  port: 6379
+
+image:
+  repository: laravel-app
+  tag: latest
+
+service:
+  type: NodePort
+  port: 80
+  nodePort: 30080
+
+env:
+  APP_ENV: local
+  APP_DEBUG: "true"
+  APP_URL: http://localhost
